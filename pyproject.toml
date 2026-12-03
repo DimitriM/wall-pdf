@@ -1,0 +1,25 @@
+[project]
+name = "wall-pdf"
+version = "0.1.0"
+description = "Monthly PDF report of Wallbox charging sessions, priced at the CREG home charging rate"
+readme = "README.md"
+authors = [
+    { name = "DimitriM", email = "mdimitri@mddev.be" }
+]
+requires-python = ">=3.10"
+dependencies = [
+    "fpdf2>=2.8.9",
+    "requests>=2.34.2",
+    "tornado>=6.5.10",
+    "tzdata>=2026.6",
+    "wallbox>=0.9.0",
+]
+
+[tool.uv]
+# A script, not an installable package: uv only manages the dependencies
+package = false
+
+[dependency-groups]
+dev = [
+    "ruff>=0.17.6",
+]
