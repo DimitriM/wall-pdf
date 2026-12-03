@@ -44,6 +44,24 @@ OUTPUT_DIR=~/Documents/laadrapporten WALLBOX_USER=you@example.com ./run-report.s
 
 The script builds the Docker image the first time, and rebuilds it automatically when the code changes.
 
+### Prebuilt image
+
+Every push to `main` publishes the image to GitHub Container Registry, for both Intel/AMD and ARM machines:
+
+```sh
+docker pull ghcr.io/dimitrim/wall-pdf:latest
+
+# Web page
+docker run --rm -p 127.0.0.1:8888:8888 -e WALLBOX_USER -e WALLBOX_PASSWORD ghcr.io/dimitrim/wall-pdf
+
+# One report, saved to ./reports
+docker run --rm -e WALLBOX_USER -e WALLBOX_PASSWORD -e REPORT_MONTH=11 \
+  --user "$(id -u):$(id -g)" -v "$PWD/reports:/reports" ghcr.io/dimitrim/wall-pdf python /app/main.py
+```
+
+`-e WALLBOX_USER -e WALLBOX_PASSWORD` passes the values from your shell, so export them first. Tags: `latest`
+(the main branch), the short commit hash (e.g. `sha-4d3b29d`), and `1.2.3` / `1.2` for Git tags like `v1.2.3`.
+
 ## Settings
 
 | Variable           | Required | Default        | Description                                  |
